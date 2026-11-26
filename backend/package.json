@@ -12,6 +12,8 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
     "@google/genai": "^3.6.1",
+    "@vercel/blob": "^2.9.0",
+    "@vercel/functions": "^3.11.4",
     "bcryptjs": "^2.4.3",
     "cloudinary": "^2.5.1",
     "cookie-parser": "^1.4.7",

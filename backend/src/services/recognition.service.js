@@ -9,6 +9,9 @@ const vision = require("./vision.service");
 const storage = require("./storage.service");
 const matching = require("./matching.service");
 const vectorIndex = require("./vectorIndex.service");
+const { waitUntil } = require("@vercel/functions");
+
+const STALE_MS = 2 * 60 * 1000;
 
 const bus = new EventEmitter();
 bus.setMaxListeners(0);
@@ -71,9 +74,10 @@ async function processJob(id) {
   await progress(id, { status: "processing", stage: "analyzing", progress: 12, startedAt: new Date(), attempts: (job.attempts || 0) + 1, error: null });
 
   try {
-    const analysisP = ai.analyze(payload.buffer, payload.mimetype).then((r) => {
+    const analysisP = ai.analyze(payload.buffer, payload.mimetype).then(async (r) => {
       timings.analyzeMs = Date.now() - started;
-      progress(id, { stage: useAI ? "identifying" : "matching", progress: useAI ? 48 : 70 }).catch(() => {});
+      // Awaited so progress events always arrive in order.
+      await progress(id, { stage: useAI ? "identifying" : "matching", progress: useAI ? 48 : 70 }).catch(() => {});
       return r;
     });
     const aiP = useAI
@@ -126,9 +130,11 @@ function pump() {
   while (active < env.recognition.concurrency && queue.length) {
     const id = queue.shift();
     active += 1;
-    processJob(id)
+    const run = processJob(id)
       .catch((error) => console.error(`job ${id} crashed`, error))
       .finally(() => { active -= 1; pump(); });
+    // Serverless: the response is sent before the job finishes, so ask Vercel to keep the instance alive.
+    if (env.serverless) waitUntil(run);
   }
 }
 
@@ -185,6 +191,15 @@ async function resumePending() {
   }
 }
 
+/** A job stuck in queued/processing (e.g. its function was stopped) is marked failed so clients don't wait forever. */
+async function failIfStale(job) {
+  if (!["queued", "processing"].includes(job.status)) return job;
+  if (Date.now() - new Date(job.updatedAt || job.createdAt).getTime() < STALE_MS) return job;
+  const message = "Processing was interrupted — please re-run this scan";
+  await RecognitionJob.updateOne({ _id: job._id, status: job.status }, { $set: { status: "failed", stage: "failed", error: message } });
+  return { ...job, status: "failed", stage: "failed", error: message };
+}
+
 function subscribe(id, listener) {
   bus.on(channel(id), listener);
   return () => bus.off(channel(id), listener);
@@ -192,4 +207,4 @@ function subscribe(id, listener) {
 
 const queueStats = () => ({ waiting: queue.length, active, concurrency: env.recognition.concurrency, processed, failed });
 
-module.exports = { createJob, retryJob, learnFromFeedback, resumePending, subscribe, queueStats, categoryNames };
+module.exports = { createJob, retryJob, learnFromFeedback, resumePending, subscribe, queueStats, categoryNames, failIfStale };

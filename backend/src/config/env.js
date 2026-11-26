@@ -52,7 +52,9 @@ const env = {
     apiKey: process.env.CLOUDINARY_API_KEY || "",
     apiSecret: process.env.CLOUDINARY_API_SECRET || "",
   },
-  uploadDir: path.resolve(__dirname, "../../uploads"),
+  // Vercel functions have a read-only filesystem except /tmp.
+  serverless: Boolean(process.env.VERCEL),
+  uploadDir: process.env.VERCEL ? "/tmp/visioncart-uploads" : path.resolve(__dirname, "../../uploads"),
   maxUploadMb: Number(process.env.MAX_UPLOAD_MB) || 10,
   recognition: {
     concurrency: Number(process.env.RECOGNITION_CONCURRENCY) || 2,
@@ -67,6 +69,7 @@ if (!isProd) {
 }
 
 env.cloudinary.enabled = Boolean(env.cloudinary.cloudName && env.cloudinary.apiKey && env.cloudinary.apiSecret);
+env.blob = { enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN) };
 env.claude.enabled = env.claude.mode === "on" || (env.claude.mode === "auto" && Boolean(process.env.ANTHROPIC_API_KEY));
 env.vision.enabled =
   env.vision.provider === "gemini" ? Boolean(env.vision.gemini.apiKey) : env.vision.provider === "claude" ? env.claude.enabled : false;

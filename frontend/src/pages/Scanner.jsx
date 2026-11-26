@@ -4,6 +4,7 @@ import { Barcode, Bot, Crosshair, Images, Layers, Radio, ScanSearch, Sparkles, U
 import api, { errorMessage, watchJob } from "../lib/api";
 import { useAuth } from "../store/auth";
 import { modelLabel } from "../lib/format";
+import { chunkBySize, prepareImage } from "../lib/image";
 import { toast } from "../store/ui";
 import ImageDropzone from "../components/ImageDropzone";
 import { Badge, ConfidenceBadge, PageHeader, Spinner, StatusBadge } from "../components/ui";
@@ -56,7 +57,7 @@ export default function Scanner() {
     setBusy(true);
     try {
       const form = new FormData();
-      form.append("image", file);
+      form.append("image", await prepareImage(file));
       form.append("topK", String(topK));
       form.append("useAI", String(useAI && aiOn));
       const { data } = await api.post("/recognition/identify", form);
@@ -72,12 +73,17 @@ export default function Scanner() {
     const items = files.map((f, i) => ({ key: `${Date.now()}-${i}`, name: f.name, preview: URL.createObjectURL(f), status: "uploading", progress: 2 }));
     setBatch(items);
     try {
-      const form = new FormData();
-      files.forEach((f) => form.append("images", f));
-      form.append("topK", String(topK));
-      form.append("useAI", String(useAI && aiOn));
-      const { data } = await api.post("/recognition/batch", form);
-      const jobs = data.data;
+      // Shrink each photo, then send in size-bounded groups (platform request limits).
+      const prepared = await Promise.all(files.map((f) => prepareImage(f, { maxSide: 1600, quality: 0.85 })));
+      const jobs = [];
+      for (const group of chunkBySize(prepared)) {
+        const form = new FormData();
+        group.forEach((f) => form.append("images", f));
+        form.append("topK", String(topK));
+        form.append("useAI", String(useAI && aiOn));
+        const { data } = await api.post("/recognition/batch", form);
+        jobs.push(...data.data);
+      }
       setBatch((prev) => prev.map((it, i) => ({ ...it, id: jobs[i]?._id, status: "queued" })));
       jobs.forEach((job, i) => {
         const stop = watchJob(job._id, async (evt) => {

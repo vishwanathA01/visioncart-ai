@@ -3,6 +3,7 @@ import { ImagePlus, Plus, Trash2, X } from "lucide-react";
 import api, { assetUrl, errorMessage } from "../lib/api";
 import { toast } from "../store/ui";
 import { validateFiles } from "./ImageDropzone";
+import { prepareImage } from "../lib/image";
 import Modal from "./Modal";
 import { Alert, Spinner } from "./ui";
 
@@ -61,7 +62,7 @@ export default function ProductForm({ open, onClose, product, initial, initialFi
       Object.entries(form).forEach(([k, v]) => { if (v !== "" || editing) body.append(k, String(v).trim()); });
       body.append("attributes", JSON.stringify(attributes.filter((a) => a.name.trim())));
       if (removed.length) body.append("removeImages", removed.join(","));
-      files.forEach(({ file }) => body.append("images", file));
+      for (const { file } of files) body.append("images", await prepareImage(file, { maxSide: 1600, quality: 0.86 }));
       const { data } = editing ? await api.patch(`/products/${product._id}`, body) : await api.post("/products", body);
       toast.success(editing ? "Product updated" : "Product created", data.data.name);
       (data.warnings || []).forEach((w) => toast.info(w.type === "possible_duplicate" ? "Possible duplicate" : "Heads up", w.message));

@@ -23,10 +23,14 @@ const SAMPLES_MANIFEST = path.resolve(__dirname, "../../../frontend/src/data/sam
 const SAMPLES_DIR = path.resolve(__dirname, "../../../frontend/public");
 const args = new Set(process.argv.slice(2));
 
+// Local demo passwords are public (README). Production gets strong random ones,
+// or SEED_ADMIN_PASSWORD / SEED_BUSINESS_PASSWORD / SEED_USER_PASSWORD if provided.
+const strong = () => `${require("crypto").randomBytes(12).toString("base64url")}9a`;
+const pw = (role, demo) => (env.isProd ? process.env[`SEED_${role.toUpperCase()}_PASSWORD`] || strong() : demo);
 const ACCOUNTS = [
-  { name: "Ava Admin", email: "admin@visioncart.ai", password: "Admin@12345", role: "admin", company: "VisionCart" },
-  { name: "Ben Business", email: "business@visioncart.ai", password: "Business@12345", role: "business", company: "Northwind Retail" },
-  { name: "Dana Demo", email: "demo@visioncart.ai", password: "Demo@12345", role: "user" },
+  { name: "Ava Admin", email: "admin@visioncart.ai", password: pw("admin", "Admin@12345"), role: "admin", company: "VisionCart" },
+  { name: "Ben Business", email: "business@visioncart.ai", password: pw("business", "Business@12345"), role: "business", company: "Northwind Retail" },
+  { name: "Dana Demo", email: "demo@visioncart.ai", password: pw("user", "Demo@12345"), role: "user" },
 ];
 
 async function reset() {
@@ -55,10 +59,21 @@ async function main() {
   }
 
   const users = {};
+  const created = [];
   for (const a of ACCOUNTS) {
     let user = await User.findOne({ email: a.email });
-    if (!user) user = await User.create({ ...a, passwordHash: await bcrypt.hash(a.password, 12) });
+    if (!user) {
+      user = await User.create({ ...a, passwordHash: await bcrypt.hash(a.password, 12) });
+      created.push(a);
+    }
     users[a.role] = user;
+  }
+  if (env.isProd && created.length) {
+    // Write freshly generated production credentials to a local, git-ignored file — never to stdout.
+    const file = path.resolve(__dirname, "../../../.logs/production-accounts.txt");
+    await fs.mkdir(path.dirname(file), { recursive: true });
+    await fs.writeFile(file, created.map((a) => `${a.role.padEnd(9)} ${a.email.padEnd(24)} ${a.password}`).join("\n") + "\n", { mode: 0o600 });
+    console.log(`✓ Production account passwords written to ${file}`);
   }
   console.log(`✓ ${ACCOUNTS.length} demo accounts ready`);
 
@@ -109,8 +124,10 @@ async function main() {
     console.log(`✓ Ran ${statuses.length} demo scans for ${ACCOUNTS[2].email} (${statuses.filter((s) => s === "completed").length} completed)`);
   }
 
-  console.log("\nDemo accounts:");
-  ACCOUNTS.forEach((a) => console.log(`  ${a.role.padEnd(9)} ${a.email.padEnd(24)} ${a.password}`));
+  if (!env.isProd) {
+    console.log("\nDemo accounts:");
+    ACCOUNTS.forEach((a) => console.log(`  ${a.role.padEnd(9)} ${a.email.padEnd(24)} ${a.password}`));
+  }
   await mongoose.disconnect();
 }
 

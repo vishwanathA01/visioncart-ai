@@ -76,10 +76,7 @@ async function reindexProduct(product) {
   const items = [];
   for (const image of product.images) {
     let buffer = image.provider === "local" ? await storage.readLocal(path.join(env.uploadDir, image.publicId)) : null;
-    if (!buffer && image.provider === "cloudinary" && /^https:\/\/res\.cloudinary\.com\//.test(image.url)) {
-      const res = await fetch(image.url, { signal: AbortSignal.timeout(15000) });
-      if (res.ok) buffer = Buffer.from(await res.arrayBuffer());
-    }
+    if (!buffer && image.provider !== "local") buffer = await storage.readRemote(image.url);
     if (buffer) items.push({ image, buffer, mimetype: "application/octet-stream" });
   }
   if (!items.length) {

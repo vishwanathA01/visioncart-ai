@@ -7,6 +7,7 @@ import {
 import api, { assetUrl, errorMessage } from "../lib/api";
 import { money, modelLabel } from "../lib/format";
 import { useAuth } from "../store/auth";
+import { prepareImage } from "../lib/image";
 import samples from "../data/samples.json";
 import "./landing.css";
 
@@ -214,12 +215,12 @@ function TryDemo({ authed }) {
   const run = useCallback(async (file) => {
     if (!file) return;
     if (!/^image\/(jpeg|png|webp|gif|bmp)$/.test(file.type)) { setError("Please use a JPEG, PNG, WEBP, GIF or BMP image."); return; }
-    if (file.size > 10 * 1024 * 1024) { setError("That image is over 10 MB."); return; }
+    if (file.size > 25 * 1024 * 1024) { setError("That image is over 25 MB."); return; }
     setPreview(URL.createObjectURL(file));
     setLoading(true); setError(""); setResult(null);
     try {
       const form = new FormData();
-      form.append("image", file);
+      form.append("image", await prepareImage(file));
       const { data } = await api.post("/public/try", form, { timeout: 20000 });
       setResult(data.data);
     } catch (err) {

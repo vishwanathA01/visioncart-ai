@@ -5,7 +5,7 @@ const { RecognitionJob, Product } = require("../models");
 const validate = require("../middleware/validate");
 const { authenticate, userSessionOnly } = require("../middleware/auth");
 const { upload, verifyImages } = require("../middleware/upload");
-const { recognitionLimiter } = require("../middleware/rateLimits");
+const { recognitionLimiter, recognitionDailyLimiter } = require("../middleware/rateLimits");
 const { asyncHandler, paginate, pageMeta } = require("../utils/helpers");
 const ApiError = require("../utils/ApiError");
 const recognition = require("../services/recognition.service");
@@ -27,7 +27,7 @@ async function loadJob(id, user) {
     .lean();
   if (!job) throw ApiError.notFound("Job not found");
   if (user.role !== "admin" && String(job.owner?._id) !== String(user._id)) throw ApiError.notFound("Job not found");
-  return job;
+  return recognition.failIfStale(job);
 }
 
 async function waitForJob(id, timeoutMs) {
@@ -47,6 +47,7 @@ async function waitForJob(id, timeoutMs) {
 router.post(
   "/identify",
   authenticate({ apiKeyScope: "recognition:write" }),
+  recognitionDailyLimiter,
   recognitionLimiter,
   upload.single("image"),
   verifyImages,
@@ -69,6 +70,7 @@ router.post(
   "/batch",
   authenticate(),
   userSessionOnly,
+  recognitionDailyLimiter,
   recognitionLimiter,
   upload.array("images", 10),
   verifyImages,
@@ -128,10 +130,25 @@ router.get("/jobs/:id/events", authenticate({ apiKeyScope: "recognition:read" })
     if (TERMINAL.has(evt.status)) finish();
   });
   const heartbeat = setInterval(() => res.write(": ping\n\n"), 15000);
+  // The job may be processed by another instance (serverless), so also poll the database.
+  let lastSent = "";
+  const poller = setInterval(async () => {
+    if (!ready || closed) return;
+    try {
+      const doc = await RecognitionJob.findById(id).select("status stage progress error bestScore updatedAt").lean();
+      if (!doc) return;
+      const current = await recognition.failIfStale(doc);
+      const evt = { id, status: current.status, stage: current.stage, progress: current.progress, error: current.error, bestScore: current.bestScore };
+      const key = JSON.stringify(evt);
+      if (key !== lastSent) { lastSent = key; send(evt); }
+      if (TERMINAL.has(current.status)) finish();
+    } catch { /* transient — keep streaming */ }
+  }, 1000);
   function finish() {
     if (closed) return;
     closed = true;
     clearInterval(heartbeat);
+    clearInterval(poller);
     unsubscribe();
     res.end();
   }
@@ -142,6 +159,7 @@ router.get("/jobs/:id/events", authenticate({ apiKeyScope: "recognition:read" })
     job = await loadJob(id, req.user);
   } catch (error) {
     clearInterval(heartbeat);
+    clearInterval(poller);
     unsubscribe();
     throw error;
   }

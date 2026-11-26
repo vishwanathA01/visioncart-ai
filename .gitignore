@@ -18,3 +18,4 @@ weights/
 backend/uploads/
 .logs/
 frontend/dist/
+.vercel

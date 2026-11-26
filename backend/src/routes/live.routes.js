@@ -4,7 +4,7 @@
 const router = require("express").Router();
 const { authenticate, userSessionOnly } = require("../middleware/auth");
 const { upload, verifyImages } = require("../middleware/upload");
-const { liveFrameLimiter, liveAiLimiter } = require("../middleware/rateLimits");
+const { liveFrameLimiter, liveAiLimiter, liveAiDailyLimiter } = require("../middleware/rateLimits");
 const { asyncHandler } = require("../utils/helpers");
 const ApiError = require("../utils/ApiError");
 const ai = require("../services/ai.service");
@@ -37,7 +37,7 @@ router.post("/frame", liveFrameLimiter, upload.single("frame"), verifyImages, as
   });
 }));
 
-router.post("/identify", liveAiLimiter, upload.single("frame"), verifyImages, asyncHandler(async (req, res) => {
+router.post("/identify", liveAiDailyLimiter, liveAiLimiter, upload.single("frame"), verifyImages, asyncHandler(async (req, res) => {
   if (!req.file) throw ApiError.badRequest("Attach a JPEG frame in the `frame` field");
   const status = vision.status();
   if (!status.enabled) return res.json({ success: true, data: { ai: { status: "disabled" }, results: [], vision: status } });

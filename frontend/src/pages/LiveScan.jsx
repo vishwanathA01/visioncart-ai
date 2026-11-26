@@ -263,7 +263,7 @@ export default function LiveScan() {
     if (!video) return;
     setSaving(true);
     try {
-      const blob = await grab(video, document.createElement("canvas"), 1920, 0.92);
+      const blob = await grab(video, document.createElement("canvas"), 1920, 0.9);
       const form = new FormData();
       form.append("image", new File([blob], `live-${Date.now()}.jpg`, { type: "image/jpeg" }));
       form.append("useAI", String(aiOn && visionOn));

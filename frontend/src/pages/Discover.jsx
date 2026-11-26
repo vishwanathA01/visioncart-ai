@@ -4,6 +4,7 @@ import { ImagePlus, Palette, Pipette } from "lucide-react";
 import api, { errorMessage } from "../lib/api";
 import { pct } from "../lib/format";
 import { toast } from "../store/ui";
+import { prepareImage } from "../lib/image";
 import ImageDropzone from "../components/ImageDropzone";
 import ProductCard from "../components/ProductCard";
 import { Badge, Empty, PageHeader, Skeleton, Spinner } from "../components/ui";
@@ -69,7 +70,7 @@ function ImageSearch() {
     setResult(null);
     try {
       const form = new FormData();
-      form.append("image", file);
+      form.append("image", await prepareImage(file));
       const { data } = await api.post("/search/visual", form, { params: { limit: 12 } });
       setResult(data.data);
     } catch (err) {

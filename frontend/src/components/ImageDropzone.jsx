@@ -3,7 +3,7 @@ import { Camera, ClipboardPaste, ImagePlus } from "lucide-react";
 import { toast } from "../store/ui";
 
 const ACCEPT = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/bmp"];
-const MAX_MB = 10;
+const MAX_MB = 25; // originals are downscaled in the browser before upload
 
 export function validateFiles(list, max = 10) {
   const files = [...list].filter((f) => {
