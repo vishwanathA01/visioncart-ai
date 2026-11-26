@@ -1,0 +1,15 @@
+{
+  "request": {
+    "imageUrl": "https://example.com/product-image.jpg",
+    "options": {
+      "detectMultipleObjects": true,
+      "identifyBrand": true,
+      "findSimilarProducts": true
+    }
+  },
+  "acceptedResponse": {
+    "success": true,
+    "jobId": "job-id",
+    "status": "queued"
+  }
+}

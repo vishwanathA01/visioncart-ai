@@ -1,0 +1,993 @@
+{
+  "brands": [
+    {
+      "name": "Framewise",
+      "slug": "framewise"
+    },
+    {
+      "name": "Hearth Home",
+      "slug": "hearth-home"
+    },
+    {
+      "name": "HydroPeak",
+      "slug": "hydropeak"
+    },
+    {
+      "name": "Kettle & Co",
+      "slug": "kettle-co"
+    },
+    {
+      "name": "Lumen Optics",
+      "slug": "lumen-optics"
+    },
+    {
+      "name": "Nimbus",
+      "slug": "nimbus"
+    },
+    {
+      "name": "Pulsewear",
+      "slug": "pulsewear"
+    },
+    {
+      "name": "Sonora",
+      "slug": "sonora"
+    },
+    {
+      "name": "Strider",
+      "slug": "strider"
+    },
+    {
+      "name": "Trailhaus",
+      "slug": "trailhaus"
+    }
+  ],
+  "categories": [
+    {
+      "name": "Footwear",
+      "slug": "footwear",
+      "icon": "footprints"
+    },
+    {
+      "name": "Drinkware",
+      "slug": "drinkware",
+      "icon": "cup-soda"
+    },
+    {
+      "name": "Audio",
+      "slug": "audio",
+      "icon": "headphones"
+    },
+    {
+      "name": "Wearables",
+      "slug": "wearables",
+      "icon": "watch"
+    },
+    {
+      "name": "Smartphones",
+      "slug": "smartphones",
+      "icon": "smartphone"
+    },
+    {
+      "name": "Bags",
+      "slug": "bags",
+      "icon": "backpack"
+    },
+    {
+      "name": "Eyewear",
+      "slug": "eyewear",
+      "icon": "glasses"
+    },
+    {
+      "name": "Cameras",
+      "slug": "cameras",
+      "icon": "camera"
+    },
+    {
+      "name": "Smart Home",
+      "slug": "smart-home",
+      "icon": "speaker"
+    }
+  ],
+  "products": [
+    {
+      "name": "Strider Run Pro — Crimson",
+      "slug": "strider-run-pro-crimson",
+      "brand": "Strider",
+      "category": "Footwear",
+      "description": "Responsive daily trainer with a breathable engineered-mesh upper and a cushioned foam midsole. Finished in crimson.",
+      "price": 128.99,
+      "compareAtPrice": 152.21,
+      "currency": "USD",
+      "sku": "STR-SNE-0101",
+      "modelNumber": "ST100",
+      "barcode": "2010100000013",
+      "tags": [
+        "sneaker",
+        "crimson",
+        "footwear",
+        "strider"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Crimson"
+        },
+        {
+          "name": "Material",
+          "value": "Engineered mesh"
+        }
+      ],
+      "image": "images/strider-run-pro-crimson.jpg"
+    },
+    {
+      "name": "Strider Run Pro — Ocean",
+      "slug": "strider-run-pro-ocean",
+      "brand": "Strider",
+      "category": "Footwear",
+      "description": "Responsive daily trainer with a breathable engineered-mesh upper and a cushioned foam midsole. Finished in ocean.",
+      "price": 134.15,
+      "compareAtPrice": null,
+      "currency": "USD",
+      "sku": "STR-SNE-0201",
+      "modelNumber": "ST101",
+      "barcode": "2010200000029",
+      "tags": [
+        "sneaker",
+        "ocean",
+        "footwear",
+        "strider"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Ocean"
+        },
+        {
+          "name": "Material",
+          "value": "Engineered mesh"
+        }
+      ],
+      "image": "images/strider-run-pro-ocean.jpg"
+    },
+    {
+      "name": "Strider Run Pro — Onyx",
+      "slug": "strider-run-pro-onyx",
+      "brand": "Strider",
+      "category": "Footwear",
+      "description": "Responsive daily trainer with a breathable engineered-mesh upper and a cushioned foam midsole. Finished in onyx.",
+      "price": 139.31,
+      "compareAtPrice": null,
+      "currency": "USD",
+      "sku": "STR-SNE-0301",
+      "modelNumber": "ST102",
+      "barcode": "2010300000035",
+      "tags": [
+        "sneaker",
+        "onyx",
+        "footwear",
+        "strider"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Onyx"
+        },
+        {
+          "name": "Material",
+          "value": "Engineered mesh"
+        }
+      ],
+      "image": "images/strider-run-pro-onyx.jpg"
+    },
+    {
+      "name": "HydroPeak Insulated Bottle 750ml — Glacier",
+      "slug": "hydropeak-insulated-bottle-750ml-glacier",
+      "brand": "HydroPeak",
+      "category": "Drinkware",
+      "description": "Double-wall vacuum insulated bottle that keeps drinks cold for 24 hours and hot for 12. Finished in glacier.",
+      "price": 33.99,
+      "compareAtPrice": 40.11,
+      "currency": "USD",
+      "sku": "HYD-BOT-0102",
+      "modelNumber": "HY110",
+      "barcode": "2020100000043",
+      "tags": [
+        "bottle",
+        "glacier",
+        "drinkware",
+        "hydropeak"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Glacier"
+        },
+        {
+          "name": "Material",
+          "value": "Stainless steel"
+        }
+      ],
+      "image": "images/hydropeak-insulated-bottle-750ml-glacier.jpg"
+    },
+    {
+      "name": "HydroPeak Insulated Bottle 750ml — Forest",
+      "slug": "hydropeak-insulated-bottle-750ml-forest",
+      "brand": "HydroPeak",
+      "category": "Drinkware",
+      "description": "Double-wall vacuum insulated bottle that keeps drinks cold for 24 hours and hot for 12. Finished in forest.",
+      "price": 35.35,
+      "compareAtPrice": null,
+      "currency": "USD",
+      "sku": "HYD-BOT-0202",
+      "modelNumber": "HY111",
+      "barcode": "2020200000059",
+      "tags": [
+        "bottle",
+        "forest",
+        "drinkware",
+        "hydropeak"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Forest"
+        },
+        {
+          "name": "Material",
+          "value": "Stainless steel"
+        }
+      ],
+      "image": "images/hydropeak-insulated-bottle-750ml-forest.jpg"
+    },
+    {
+      "name": "HydroPeak Insulated Bottle 750ml — Sunset",
+      "slug": "hydropeak-insulated-bottle-750ml-sunset",
+      "brand": "HydroPeak",
+      "category": "Drinkware",
+      "description": "Double-wall vacuum insulated bottle that keeps drinks cold for 24 hours and hot for 12. Finished in sunset.",
+      "price": 36.71,
+      "compareAtPrice": null,
+      "currency": "USD",
+      "sku": "HYD-BOT-0302",
+      "modelNumber": "HY112",
+      "barcode": "2020300000065",
+      "tags": [
+        "bottle",
+        "sunset",
+        "drinkware",
+        "hydropeak"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Sunset"
+        },
+        {
+          "name": "Material",
+          "value": "Stainless steel"
+        }
+      ],
+      "image": "images/hydropeak-insulated-bottle-750ml-sunset.jpg"
+    },
+    {
+      "name": "Sonora Studio ANC Headphones — Midnight",
+      "slug": "sonora-studio-anc-headphones-midnight",
+      "brand": "Sonora",
+      "category": "Audio",
+      "description": "Over-ear wireless headphones with adaptive noise cancellation and 40-hour battery life. Finished in midnight.",
+      "price": 248.99,
+      "compareAtPrice": 293.81,
+      "currency": "USD",
+      "sku": "SON-HEA-0103",
+      "modelNumber": "SO120",
+      "barcode": "2030100000073",
+      "tags": [
+        "headphones",
+        "midnight",
+        "audio",
+        "sonora"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Midnight"
+        },
+        {
+          "name": "Material",
+          "value": "Aluminium & protein leather"
+        }
+      ],
+      "image": "images/sonora-studio-anc-headphones-midnight.jpg"
+    },
+    {
+      "name": "Sonora Studio ANC Headphones — Pearl",
+      "slug": "sonora-studio-anc-headphones-pearl",
+      "brand": "Sonora",
+      "category": "Audio",
+      "description": "Over-ear wireless headphones with adaptive noise cancellation and 40-hour battery life. Finished in pearl.",
+      "price": 258.95,
+      "compareAtPrice": null,
+      "currency": "USD",
+      "sku": "SON-HEA-0203",
+      "modelNumber": "SO121",
+      "barcode": "2030200000089",
+      "tags": [
+        "headphones",
+        "pearl",
+        "audio",
+        "sonora"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Pearl"
+        },
+        {
+          "name": "Material",
+          "value": "Aluminium & protein leather"
+        }
+      ],
+      "image": "images/sonora-studio-anc-headphones-pearl.jpg"
+    },
+    {
+      "name": "Sonora Studio ANC Headphones — Rose",
+      "slug": "sonora-studio-anc-headphones-rose",
+      "brand": "Sonora",
+      "category": "Audio",
+      "description": "Over-ear wireless headphones with adaptive noise cancellation and 40-hour battery life. Finished in rose.",
+      "price": 268.91,
+      "compareAtPrice": null,
+      "currency": "USD",
+      "sku": "SON-HEA-0303",
+      "modelNumber": "SO122",
+      "barcode": "2030300000095",
+      "tags": [
+        "headphones",
+        "rose",
+        "audio",
+        "sonora"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Rose"
+        },
+        {
+          "name": "Material",
+          "value": "Aluminium & protein leather"
+        }
+      ],
+      "image": "images/sonora-studio-anc-headphones-rose.jpg"
+    },
+    {
+      "name": "Pulsewear Active Smartwatch — Graphite",
+      "slug": "pulsewear-active-smartwatch-graphite",
+      "brand": "Pulsewear",
+      "category": "Wearables",
+      "description": "Fitness smartwatch with heart-rate, sleep and GPS tracking plus a 7-day battery. Finished in graphite.",
+      "price": 198.99,
+      "compareAtPrice": 234.81,
+      "currency": "USD",
+      "sku": "PUL-WAT-0104",
+      "modelNumber": "PU130",
+      "barcode": "2040100000102",
+      "tags": [
+        "watch",
+        "graphite",
+        "wearables",
+        "pulsewear"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Graphite"
+        },
+        {
+          "name": "Material",
+          "value": "Aluminium case"
+        }
+      ],
+      "image": "images/pulsewear-active-smartwatch-graphite.jpg"
+    },
+    {
+      "name": "Pulsewear Active Smartwatch — Silver",
+      "slug": "pulsewear-active-smartwatch-silver",
+      "brand": "Pulsewear",
+      "category": "Wearables",
+      "description": "Fitness smartwatch with heart-rate, sleep and GPS tracking plus a 7-day battery. Finished in silver.",
+      "price": 206.95,
+      "compareAtPrice": null,
+      "currency": "USD",
+      "sku": "PUL-WAT-0204",
+      "modelNumber": "PU131",
+      "barcode": "2040200000118",
+      "tags": [
+        "watch",
+        "silver",
+        "wearables",
+        "pulsewear"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Silver"
+        },
+        {
+          "name": "Material",
+          "value": "Aluminium case"
+        }
+      ],
+      "image": "images/pulsewear-active-smartwatch-silver.jpg"
+    },
+    {
+      "name": "Pulsewear Active Smartwatch — Sand",
+      "slug": "pulsewear-active-smartwatch-sand",
+      "brand": "Pulsewear",
+      "category": "Wearables",
+      "description": "Fitness smartwatch with heart-rate, sleep and GPS tracking plus a 7-day battery. Finished in sand.",
+      "price": 214.91,
+      "compareAtPrice": null,
+      "currency": "USD",
+      "sku": "PUL-WAT-0304",
+      "modelNumber": "PU132",
+      "barcode": "2040300000124",
+      "tags": [
+        "watch",
+        "sand",
+        "wearables",
+        "pulsewear"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Sand"
+        },
+        {
+          "name": "Material",
+          "value": "Aluminium case"
+        }
+      ],
+      "image": "images/pulsewear-active-smartwatch-sand.jpg"
+    },
+    {
+      "name": "Nimbus X 5G Smartphone — Aurora",
+      "slug": "nimbus-x-5g-smartphone-aurora",
+      "brand": "Nimbus",
+      "category": "Smartphones",
+      "description": "6.3-inch OLED smartphone with a triple camera array and all-day battery. Finished in aurora.",
+      "price": 798.99,
+      "compareAtPrice": 942.81,
+      "currency": "USD",
+      "sku": "NIM-PHO-0105",
+      "modelNumber": "NI140",
+      "barcode": "2050100000132",
+      "tags": [
+        "phone",
+        "aurora",
+        "smartphones",
+        "nimbus"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Aurora"
+        },
+        {
+          "name": "Material",
+          "value": "Glass & aluminium"
+        }
+      ],
+      "image": "images/nimbus-x-5g-smartphone-aurora.jpg"
+    },
+    {
+      "name": "Nimbus X 5G Smartphone — Coral",
+      "slug": "nimbus-x-5g-smartphone-coral",
+      "brand": "Nimbus",
+      "category": "Smartphones",
+      "description": "6.3-inch OLED smartphone with a triple camera array and all-day battery. Finished in coral.",
+      "price": 830.95,
+      "compareAtPrice": null,
+      "currency": "USD",
+      "sku": "NIM-PHO-0205",
+      "modelNumber": "NI141",
+      "barcode": "2050200000148",
+      "tags": [
+        "phone",
+        "coral",
+        "smartphones",
+        "nimbus"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Coral"
+        },
+        {
+          "name": "Material",
+          "value": "Glass & aluminium"
+        }
+      ],
+      "image": "images/nimbus-x-5g-smartphone-coral.jpg"
+    },
+    {
+      "name": "Nimbus X 5G Smartphone — Mint",
+      "slug": "nimbus-x-5g-smartphone-mint",
+      "brand": "Nimbus",
+      "category": "Smartphones",
+      "description": "6.3-inch OLED smartphone with a triple camera array and all-day battery. Finished in mint.",
+      "price": 862.91,
+      "compareAtPrice": null,
+      "currency": "USD",
+      "sku": "NIM-PHO-0305",
+      "modelNumber": "NI142",
+      "barcode": "2050300000154",
+      "tags": [
+        "phone",
+        "mint",
+        "smartphones",
+        "nimbus"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Mint"
+        },
+        {
+          "name": "Material",
+          "value": "Glass & aluminium"
+        }
+      ],
+      "image": "images/nimbus-x-5g-smartphone-mint.jpg"
+    },
+    {
+      "name": "Trailhaus Commuter Pack 22L — Olive",
+      "slug": "trailhaus-commuter-pack-22l-olive",
+      "brand": "Trailhaus",
+      "category": "Bags",
+      "description": "Weather-resistant 22-litre commuter backpack with a padded laptop sleeve and quick-access pocket. Finished in olive.",
+      "price": 88.99,
+      "compareAtPrice": 105.01,
+      "currency": "USD",
+      "sku": "TRA-BAC-0106",
+      "modelNumber": "TR150",
+      "barcode": "2060100000162",
+      "tags": [
+        "backpack",
+        "olive",
+        "bags",
+        "trailhaus"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Olive"
+        },
+        {
+          "name": "Material",
+          "value": "Recycled ripstop nylon"
+        }
+      ],
+      "image": "images/trailhaus-commuter-pack-22l-olive.jpg"
+    },
+    {
+      "name": "Trailhaus Commuter Pack 22L — Navy",
+      "slug": "trailhaus-commuter-pack-22l-navy",
+      "brand": "Trailhaus",
+      "category": "Bags",
+      "description": "Weather-resistant 22-litre commuter backpack with a padded laptop sleeve and quick-access pocket. Finished in navy.",
+      "price": 92.55,
+      "compareAtPrice": null,
+      "currency": "USD",
+      "sku": "TRA-BAC-0206",
+      "modelNumber": "TR151",
+      "barcode": "2060200000178",
+      "tags": [
+        "backpack",
+        "navy",
+        "bags",
+        "trailhaus"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Navy"
+        },
+        {
+          "name": "Material",
+          "value": "Recycled ripstop nylon"
+        }
+      ],
+      "image": "images/trailhaus-commuter-pack-22l-navy.jpg"
+    },
+    {
+      "name": "Trailhaus Commuter Pack 22L — Mustard",
+      "slug": "trailhaus-commuter-pack-22l-mustard",
+      "brand": "Trailhaus",
+      "category": "Bags",
+      "description": "Weather-resistant 22-litre commuter backpack with a padded laptop sleeve and quick-access pocket. Finished in mustard.",
+      "price": 96.11,
+      "compareAtPrice": null,
+      "currency": "USD",
+      "sku": "TRA-BAC-0306",
+      "modelNumber": "TR152",
+      "barcode": "2060300000184",
+      "tags": [
+        "backpack",
+        "mustard",
+        "bags",
+        "trailhaus"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Mustard"
+        },
+        {
+          "name": "Material",
+          "value": "Recycled ripstop nylon"
+        }
+      ],
+      "image": "images/trailhaus-commuter-pack-22l-mustard.jpg"
+    },
+    {
+      "name": "Kettle & Co Stoneware Mug — Terracotta",
+      "slug": "kettle-co-stoneware-mug-terracotta",
+      "brand": "Kettle & Co",
+      "category": "Drinkware",
+      "description": "Hand-glazed 350ml stoneware mug, dishwasher and microwave safe. Finished in terracotta.",
+      "price": 23.99,
+      "compareAtPrice": 28.31,
+      "currency": "USD",
+      "sku": "KET-MUG-0107",
+      "modelNumber": "KE160",
+      "barcode": "2070100000192",
+      "tags": [
+        "mug",
+        "terracotta",
+        "drinkware",
+        "kettle & co"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Terracotta"
+        },
+        {
+          "name": "Material",
+          "value": "Glazed stoneware"
+        }
+      ],
+      "image": "images/kettle-co-stoneware-mug-terracotta.jpg"
+    },
+    {
+      "name": "Kettle & Co Stoneware Mug — Sage",
+      "slug": "kettle-co-stoneware-mug-sage",
+      "brand": "Kettle & Co",
+      "category": "Drinkware",
+      "description": "Hand-glazed 350ml stoneware mug, dishwasher and microwave safe. Finished in sage.",
+      "price": 24.95,
+      "compareAtPrice": null,
+      "currency": "USD",
+      "sku": "KET-MUG-0207",
+      "modelNumber": "KE161",
+      "barcode": "2070200000207",
+      "tags": [
+        "mug",
+        "sage",
+        "drinkware",
+        "kettle & co"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Sage"
+        },
+        {
+          "name": "Material",
+          "value": "Glazed stoneware"
+        }
+      ],
+      "image": "images/kettle-co-stoneware-mug-sage.jpg"
+    },
+    {
+      "name": "Kettle & Co Stoneware Mug — Cobalt",
+      "slug": "kettle-co-stoneware-mug-cobalt",
+      "brand": "Kettle & Co",
+      "category": "Drinkware",
+      "description": "Hand-glazed 350ml stoneware mug, dishwasher and microwave safe. Finished in cobalt.",
+      "price": 25.91,
+      "compareAtPrice": null,
+      "currency": "USD",
+      "sku": "KET-MUG-0307",
+      "modelNumber": "KE162",
+      "barcode": "2070300000213",
+      "tags": [
+        "mug",
+        "cobalt",
+        "drinkware",
+        "kettle & co"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Cobalt"
+        },
+        {
+          "name": "Material",
+          "value": "Glazed stoneware"
+        }
+      ],
+      "image": "images/kettle-co-stoneware-mug-cobalt.jpg"
+    },
+    {
+      "name": "Lumen Optics Wayfarer Polarized — Tortoise",
+      "slug": "lumen-optics-wayfarer-polarized-tortoise",
+      "brand": "Lumen Optics",
+      "category": "Eyewear",
+      "description": "Polarized sunglasses with UV400 protection and a lightweight acetate frame. Finished in tortoise.",
+      "price": 148.99,
+      "compareAtPrice": 175.81,
+      "currency": "USD",
+      "sku": "LUM-SUN-0108",
+      "modelNumber": "LU170",
+      "barcode": "2080100000221",
+      "tags": [
+        "sunglasses",
+        "tortoise",
+        "eyewear",
+        "lumen optics"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Tortoise"
+        },
+        {
+          "name": "Material",
+          "value": "Acetate frame"
+        }
+      ],
+      "image": "images/lumen-optics-wayfarer-polarized-tortoise.jpg"
+    },
+    {
+      "name": "Lumen Optics Wayfarer Polarized — Jet",
+      "slug": "lumen-optics-wayfarer-polarized-jet",
+      "brand": "Lumen Optics",
+      "category": "Eyewear",
+      "description": "Polarized sunglasses with UV400 protection and a lightweight acetate frame. Finished in jet.",
+      "price": 154.95,
+      "compareAtPrice": null,
+      "currency": "USD",
+      "sku": "LUM-SUN-0208",
+      "modelNumber": "LU171",
+      "barcode": "2080200000237",
+      "tags": [
+        "sunglasses",
+        "jet",
+        "eyewear",
+        "lumen optics"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Jet"
+        },
+        {
+          "name": "Material",
+          "value": "Acetate frame"
+        }
+      ],
+      "image": "images/lumen-optics-wayfarer-polarized-jet.jpg"
+    },
+    {
+      "name": "Lumen Optics Wayfarer Polarized — Clear Blue",
+      "slug": "lumen-optics-wayfarer-polarized-clear-blue",
+      "brand": "Lumen Optics",
+      "category": "Eyewear",
+      "description": "Polarized sunglasses with UV400 protection and a lightweight acetate frame. Finished in clear blue.",
+      "price": 160.91,
+      "compareAtPrice": null,
+      "currency": "USD",
+      "sku": "LUM-SUN-0308",
+      "modelNumber": "LU172",
+      "barcode": "2080300000243",
+      "tags": [
+        "sunglasses",
+        "clear blue",
+        "eyewear",
+        "lumen optics"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Clear Blue"
+        },
+        {
+          "name": "Material",
+          "value": "Acetate frame"
+        }
+      ],
+      "image": "images/lumen-optics-wayfarer-polarized-clear-blue.jpg"
+    },
+    {
+      "name": "Framewise M20 Mirrorless Camera — Classic Black",
+      "slug": "framewise-m20-mirrorless-camera-classic-black",
+      "brand": "Framewise",
+      "category": "Cameras",
+      "description": "24MP mirrorless camera with in-body stabilisation and 4K60 video. Finished in classic black.",
+      "price": 1098.99,
+      "compareAtPrice": 1296.81,
+      "currency": "USD",
+      "sku": "FRA-CAM-0109",
+      "modelNumber": "FR180",
+      "barcode": "2090100000251",
+      "tags": [
+        "camera",
+        "classic black",
+        "cameras",
+        "framewise"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Classic Black"
+        },
+        {
+          "name": "Material",
+          "value": "Magnesium alloy"
+        }
+      ],
+      "image": "images/framewise-m20-mirrorless-camera-classic-black.jpg"
+    },
+    {
+      "name": "Framewise M20 Mirrorless Camera — Heritage Silver",
+      "slug": "framewise-m20-mirrorless-camera-heritage-silver",
+      "brand": "Framewise",
+      "category": "Cameras",
+      "description": "24MP mirrorless camera with in-body stabilisation and 4K60 video. Finished in heritage silver.",
+      "price": 1142.95,
+      "compareAtPrice": null,
+      "currency": "USD",
+      "sku": "FRA-CAM-0209",
+      "modelNumber": "FR181",
+      "barcode": "2090200000267",
+      "tags": [
+        "camera",
+        "heritage silver",
+        "cameras",
+        "framewise"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Heritage Silver"
+        },
+        {
+          "name": "Material",
+          "value": "Magnesium alloy"
+        }
+      ],
+      "image": "images/framewise-m20-mirrorless-camera-heritage-silver.jpg"
+    },
+    {
+      "name": "Framewise M20 Mirrorless Camera — Field Green",
+      "slug": "framewise-m20-mirrorless-camera-field-green",
+      "brand": "Framewise",
+      "category": "Cameras",
+      "description": "24MP mirrorless camera with in-body stabilisation and 4K60 video. Finished in field green.",
+      "price": 1186.91,
+      "compareAtPrice": null,
+      "currency": "USD",
+      "sku": "FRA-CAM-0309",
+      "modelNumber": "FR182",
+      "barcode": "2090300000273",
+      "tags": [
+        "camera",
+        "field green",
+        "cameras",
+        "framewise"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Field Green"
+        },
+        {
+          "name": "Material",
+          "value": "Magnesium alloy"
+        }
+      ],
+      "image": "images/framewise-m20-mirrorless-camera-field-green.jpg"
+    },
+    {
+      "name": "Hearth Home Smart Speaker — Charcoal",
+      "slug": "hearth-home-smart-speaker-charcoal",
+      "brand": "Hearth Home",
+      "category": "Smart Home",
+      "description": "Room-filling smart speaker with far-field microphones and multi-room audio. Finished in charcoal.",
+      "price": 128.99,
+      "compareAtPrice": 152.21,
+      "currency": "USD",
+      "sku": "HEA-SPE-0110",
+      "modelNumber": "HE190",
+      "barcode": "2100100000288",
+      "tags": [
+        "speaker",
+        "charcoal",
+        "smart home",
+        "hearth home"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Charcoal"
+        },
+        {
+          "name": "Material",
+          "value": "Fabric & polymer"
+        }
+      ],
+      "image": "images/hearth-home-smart-speaker-charcoal.jpg"
+    },
+    {
+      "name": "Hearth Home Smart Speaker — Chalk",
+      "slug": "hearth-home-smart-speaker-chalk",
+      "brand": "Hearth Home",
+      "category": "Smart Home",
+      "description": "Room-filling smart speaker with far-field microphones and multi-room audio. Finished in chalk.",
+      "price": 134.15,
+      "compareAtPrice": null,
+      "currency": "USD",
+      "sku": "HEA-SPE-0210",
+      "modelNumber": "HE191",
+      "barcode": "2100200000294",
+      "tags": [
+        "speaker",
+        "chalk",
+        "smart home",
+        "hearth home"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Chalk"
+        },
+        {
+          "name": "Material",
+          "value": "Fabric & polymer"
+        }
+      ],
+      "image": "images/hearth-home-smart-speaker-chalk.jpg"
+    },
+    {
+      "name": "Hearth Home Smart Speaker — Clay",
+      "slug": "hearth-home-smart-speaker-clay",
+      "brand": "Hearth Home",
+      "category": "Smart Home",
+      "description": "Room-filling smart speaker with far-field microphones and multi-room audio. Finished in clay.",
+      "price": 139.31,
+      "compareAtPrice": null,
+      "currency": "USD",
+      "sku": "HEA-SPE-0310",
+      "modelNumber": "HE192",
+      "barcode": "2100300000309",
+      "tags": [
+        "speaker",
+        "clay",
+        "smart home",
+        "hearth home"
+      ],
+      "attributes": [
+        {
+          "name": "Colour",
+          "value": "Clay"
+        },
+        {
+          "name": "Material",
+          "value": "Fabric & polymer"
+        }
+      ],
+      "image": "images/hearth-home-smart-speaker-clay.jpg"
+    }
+  ]
+}

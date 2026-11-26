@@ -1,0 +1,50 @@
+[
+  {
+    "file": "/samples/sneaker-street.jpg",
+    "title": "Sneaker on concrete",
+    "hint": "Rotated, textured background",
+    "expected": "strider-run-pro-crimson"
+  },
+  {
+    "file": "/samples/headphones-desk.jpg",
+    "title": "Headphones, low light",
+    "hint": "Darker and slightly blurred",
+    "expected": "sonora-studio-anc-headphones-midnight"
+  },
+  {
+    "file": "/samples/bottle-table.jpg",
+    "title": "Bottle on a wooden table",
+    "hint": "Warm background, tilted",
+    "expected": "hydropeak-insulated-bottle-750ml-forest"
+  },
+  {
+    "file": "/samples/watch-closeup.jpg",
+    "title": "Smartwatch close-up",
+    "hint": "Tightly cropped, higher contrast",
+    "expected": "pulsewear-active-smartwatch-silver"
+  },
+  {
+    "file": "/samples/backpack-park.jpg",
+    "title": "Backpack outdoors",
+    "hint": "Green background, off-centre",
+    "expected": "trailhaus-commuter-pack-22l-navy"
+  },
+  {
+    "file": "/samples/camera-small.jpg",
+    "title": "Camera, far away",
+    "hint": "Small object in a large frame",
+    "expected": "framewise-m20-mirrorless-camera-classic-black"
+  },
+  {
+    "file": "/samples/barcode-label.jpg",
+    "title": "Barcode label",
+    "hint": "EAN-13 shelf label",
+    "expected": "hydropeak-insulated-bottle-750ml-glacier"
+  },
+  {
+    "file": "/samples/unknown-lamp.jpg",
+    "title": "Desk lamp (not in catalogue)",
+    "hint": "Shows how unknown items are handled",
+    "expected": null
+  }
+]
