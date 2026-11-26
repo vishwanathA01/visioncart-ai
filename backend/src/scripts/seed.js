@@ -59,20 +59,20 @@ async function main() {
   }
 
   const users = {};
-  const created = [];
+  const newAccounts = [];
   for (const a of ACCOUNTS) {
     let user = await User.findOne({ email: a.email });
     if (!user) {
       user = await User.create({ ...a, passwordHash: await bcrypt.hash(a.password, 12) });
-      created.push(a);
+      newAccounts.push(a);
     }
     users[a.role] = user;
   }
-  if (env.isProd && created.length) {
+  if (env.isProd && newAccounts.length) {
     // Write freshly generated production credentials to a local, git-ignored file — never to stdout.
     const file = path.resolve(__dirname, "../../../.logs/production-accounts.txt");
     await fs.mkdir(path.dirname(file), { recursive: true });
-    await fs.writeFile(file, created.map((a) => `${a.role.padEnd(9)} ${a.email.padEnd(24)} ${a.password}`).join("\n") + "\n", { mode: 0o600 });
+    await fs.writeFile(file, newAccounts.map((a) => `${a.role.padEnd(9)} ${a.email.padEnd(24)} ${a.password}`).join("\n") + "\n", { mode: 0o600 });
     console.log(`✓ Production account passwords written to ${file}`);
   }
   console.log(`✓ ${ACCOUNTS.length} demo accounts ready`);
